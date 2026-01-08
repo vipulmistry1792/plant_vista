@@ -1,0 +1,6 @@
+@PlantVista.API_HostAddress = http://localhost:5001
+
+GET {{PlantVista.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

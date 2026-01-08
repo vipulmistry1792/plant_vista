@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlantVista.API", "PlantVista.API\PlantVista.API.csproj", "{5F5BA046-CE45-49D5-B972-8A47C9457381}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlantVista.PlcWorker", "PlantVista.PlcWorker\PlantVista.PlcWorker.csproj", "{BBA4065A-B622-43D1-A7D7-AEF4686C6A06}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F5BA046-CE45-49D5-B972-8A47C9457381}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F5BA046-CE45-49D5-B972-8A47C9457381}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F5BA046-CE45-49D5-B972-8A47C9457381}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F5BA046-CE45-49D5-B972-8A47C9457381}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBA4065A-B622-43D1-A7D7-AEF4686C6A06}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBA4065A-B622-43D1-A7D7-AEF4686C6A06}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBA4065A-B622-43D1-A7D7-AEF4686C6A06}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBA4065A-B622-43D1-A7D7-AEF4686C6A06}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {92DD9C02-DD7E-40E1-8EF0-6F0A4398BE8E}
+	EndGlobalSection
+EndGlobal
