@@ -1,4 +1,5 @@
-﻿namespace PlantVista.API.Models;
+﻿// PlantVista.API/Models/Users.cs
+namespace PlantVista.API.Models;
 
 public class User
 {
@@ -6,9 +7,15 @@ public class User
     public string Username { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
     public string? Email { get; set; }
-    public bool IsActive { get; set; } = true;
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    // 🆕 ADD THESE
+    public int RoleId { get; set; } = 3; // Default: Viewer
+    public bool IsActive { get; set; } = true;
+    public DateTime? LastLoginAt { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
+    // Navigation properties
+    public Role? Role { get; set; }
     public ICollection<UserPermission> Permissions { get; set; } = new List<UserPermission>();
 }
-

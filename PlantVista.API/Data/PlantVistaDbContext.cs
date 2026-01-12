@@ -1,24 +1,4 @@
-﻿//using Microsoft.EntityFrameworkCore;
-//using PlantVista.API.Models;
-//using System.Collections.Generic;
-
-//namespace PlantVista.API.Data
-//{
-//    public class PlantVistaDbContext : DbContext
-//    {
-//        public PlantVistaDbContext(DbContextOptions<PlantVistaDbContext> options)
-//            : base(options)
-//        {
-//        }
-
-//        public DbSet<PlcConnection> PlcConnections { get; set; }
-//        public DbSet<PlcTag> PlcTags { get; set; }
-//        public DbSet<PlcTagLog> PlcTagLogs { get; set; }
-//        public DbSet<PlcHealthLog> PlcHealthLogs { get; set; }
-//        public DbSet<PlcAlarm> PlcAlarms { get; set; }
-//    }
-//}
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PlantVista.API.Models;
 using PlantVista.API.Models.Legacy;
 namespace PlantVista.API.Data
@@ -61,6 +41,14 @@ namespace PlantVista.API.Data
         public DbSet<ContactMaster> ContactMasters { get; set; }
         public DbSet<ReportConfig> ReportConfigs { get; set; }
         public DbSet<ReportConnection> ReportConnections { get; set; }
+
+        // 🆕 NEW: No-code reporting tables
+        public DbSet<ReportFilter> ReportFilters { get; set; }
+        public DbSet<ReportVisualization> ReportVisualizations { get; set; }
+        public DbSet<ReportTemplate> ReportTemplates { get; set; }
+        public DbSet<ReportVersion> ReportVersions { get; set; }
+        public DbSet<ReportSchedule> ReportSchedules { get; set; }
+        public DbSet<ReportLayout> ReportLayouts { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -338,6 +326,98 @@ namespace PlantVista.API.Data
                 e.Property(x => x.UserName).HasMaxLength(50);
                 e.Property(x => x.Password).HasMaxLength(50);
                 e.Property(x => x.StringName).HasMaxLength(1000);
+            });
+
+            // REPORT FILTERS
+            modelBuilder.Entity<ReportFilter>(e =>
+            {
+                e.HasKey(x => x.FilterId);
+                e.Property(x => x.Operator).HasMaxLength(50);
+                e.Property(x => x.ColumnName).HasMaxLength(150);
+
+                e.HasOne(x => x.Report)
+                    .WithMany(r => r.Filters)
+                    .HasForeignKey(x => x.ReportId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // REPORT VISUALIZATIONS
+            modelBuilder.Entity<ReportVisualization>(e =>
+            {
+                e.HasKey(x => x.VisualizationId);
+                e.Property(x => x.ChartType).HasMaxLength(50);
+                e.Property(x => x.Title).HasMaxLength(200);
+
+                e.HasOne(x => x.Report)
+                    .WithMany(r => r.Visualizations)
+                    .HasForeignKey(x => x.ReportId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // REPORT TEMPLATES
+            modelBuilder.Entity<ReportTemplate>(e =>
+            {
+                e.HasKey(x => x.TemplateId);
+                e.Property(x => x.TemplateName).HasMaxLength(100);
+                e.Property(x => x.Category).HasMaxLength(50);
+            });
+
+            // REPORT VERSIONS
+            modelBuilder.Entity<ReportVersion>(e =>
+            {
+                e.HasKey(x => x.VersionId);
+                e.Property(x => x.CreatedBy).HasMaxLength(100);
+                e.Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
+
+                e.HasOne(x => x.Report)
+                    .WithMany(r => r.Versions)
+                    .HasForeignKey(x => x.ReportId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // REPORT SCHEDULES
+            modelBuilder.Entity<ReportSchedule>(e =>
+            {
+                e.HasKey(x => x.ScheduleId);
+                e.Property(x => x.Frequency).HasMaxLength(50);
+                e.Property(x => x.Format).HasMaxLength(20);
+
+                e.HasOne(x => x.Report)
+                    .WithMany()
+                    .HasForeignKey(x => x.ReportId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+            // REPORT LAYOUTS (Visual Canvas Positions)
+            modelBuilder.Entity<ReportLayout>(e =>
+            {
+                e.HasKey(x => x.LayoutId);
+                e.Property(x => x.NodeType).HasMaxLength(50).IsRequired();
+                e.Property(x => x.NodeId).HasMaxLength(100).IsRequired();
+                e.Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
+
+                // Unique constraint: One NodeId per Report
+                e.HasIndex(x => new { x.ReportId, x.NodeId }).IsUnique();
+
+                e.HasOne(x => x.Report)
+                    .WithMany()
+                    .HasForeignKey(x => x.ReportId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<ReportMaster>(e =>
+            {
+                e.HasKey(x => x.ReportId);
+                e.Property(x => x.ReportName).HasMaxLength(150);
+                e.Property(x => x.ReportType).HasMaxLength(50);
+                e.Property(x => x.DateTimeColumn).HasMaxLength(150);
+
+                // ✅ Add these lines:
+                e.Property(x => x.CreatedBy).HasMaxLength(100);
+                e.Property(x => x.UpdatedBy).HasMaxLength(100);
+                e.Property(x => x.DeletedBy).HasMaxLength(100);
+                e.Property(x => x.CreatedAt).HasDefaultValueSql("GETDATE()");
+                e.Property(x => x.IsDeleted).HasDefaultValue(false);
+
+                e.HasIndex(x => x.IsDeleted); // For faster queries
             });
         }
     }
